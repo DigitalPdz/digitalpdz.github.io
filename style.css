@@ -77,6 +77,13 @@ a {
 .btn-toolbox {
     background-color: #ae2301;
 }
+.dp-logo {
+  width: 155px;
+  height: 155px;
+  object-fit: contain;
+  margin-bottom: 8px;
+  mix-blend-mode: screen;
+}
 
 .btn-toolbox:hover {
     background-color: #d42a01;

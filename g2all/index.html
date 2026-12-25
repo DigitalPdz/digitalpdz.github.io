@@ -1,72 +1,236 @@
+
 <!DOCTYPE html>
 <html>
 <head>
-<title>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by GamerHack</title>
+<title>Digital Planet | PS4 GoldHEN Host</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="style.css">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #03060b !important;
+  color: #fff !important;
+  font-family: Arial, sans-serif !important;
+  text-align: center;
+  margin: 0;
+  padding: 20px 12px;
+  min-height: 100vh;
+}
+
+.dp-container {
+  width: 100%;
+  max-width: 850px;
+  margin: auto;
+}
+
+.dp-header {
+  padding: 22px 10px;
+  border-bottom: 1px solid #087dff;
+}
+
+.dp-logo {
+  width: 155px;
+  height: 155px;
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+
+.dp-title {
+  color: #fff;
+  font-size: 32px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin: 5px 0;
+  text-shadow: 0 0 15px #087dff;
+}
+
+.dp-subtitle {
+  color: #39a5ff;
+  font-size: 17px;
+  margin: 8px 0;
+}
+
+.dp-slogan {
+  color: #a9cfff;
+  font-size: 20px;
+  margin: 20px 0;
+}
+
+.dp-panel {
+  background: #0a1220;
+  border: 1px solid #126ed1;
+  border-radius: 15px;
+  padding: 25px 15px;
+  margin: 25px auto;
+  box-shadow: 0 0 25px rgba(0,115,255,.12);
+}
+
+.goldhen-logo {
+  width: 115px;
+  height: 115px;
+  object-fit: contain;
+  margin: 10px auto 20px;
+}
+
+.dp-status {
+  color: #fff;
+  font-size: 23px;
+  margin: 20px 0;
+  min-height: 65px;
+  line-height: 1.5;
+}
+
+.dp-info {
+  color: #75baff;
+  font-size: 16px;
+  line-height: 2;
+}
+
+.dp-footer {
+  margin: 35px auto 10px;
+  padding: 20px 10px;
+  border-top: 1px solid #164b80;
+  color: #a9b8cc;
+  font-size: 15px;
+  line-height: 2;
+}
+
+.dp-phone {
+  color: #42a5ff;
+  font-weight: bold;
+  font-size: 17px;
+}
+
+.dp-location {
+  color: #fff;
+}
+
+@media (max-width: 480px) {
+  .dp-logo {
+    width: 125px;
+    height: 125px;
+  }
+
+  .dp-title {
+    font-size: 27px;
+  }
+
+  .dp-status {
+    font-size: 19px;
+  }
+}
+</style>
 </head>
+
 <body>
+
+<div class="dp-container">
+
+  <header class="dp-header">
+    <img class="dp-logo" src="dp-logo.png" alt="Digital Planet Logo">
+
+    <h1 class="dp-title">DIGITAL PLANET</h1>
+
+    <p class="dp-subtitle">PS4 GOLDHEN HOST</p>
+  </header>
+
+  <p class="dp-slogan" dir="rtl">
+    عالم الألعاب بين يديك
+  </p>
+
+  <section class="dp-panel">
+
+    <img class="goldhen-logo" src="GoldHEN.svg" alt="GoldHEN">
+
+    <h2 class="dp-status" id="msgs">
+      Loading GoldHEN v2.4b19.3... Please Wait
+    </h2>
+
+    <div class="dp-info">
+      PS4 Firmware 5.05 and 7.00 – 14.02
+    </div>
+
+  </section>
+
+  <footer class="dp-footer">
+
+    <div class="dp-phone">0554945219</div>
+    <div class="dp-phone">0550989898</div>
+
+    <div class="dp-location">
+      <span dir="rtl">البليدة / العفرون</span>
+      <br>
+      Blida / Affroun
+    </div>
+
+    <p dir="rtl">
+      DIGITAL PLANET - عالم الألعاب بين يديك
+    </p>
+
+  </footer>
+
+</div>
+
 <script>
 var uaFull = navigator.userAgent;
-var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+var match = uaFull.match(/PlayStation 4[ /]\([\d.]+)/i);
 var isPS4 = match !== null;
 var fwVersion = isPS4 ? match[1] : "Unknown";
 var fwNum = parseFloat(fwVersion);
 
 function onScriptError() {
-    msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
+  msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
 }
 
 if (!isPS4) {
-    document.addEventListener("DOMContentLoaded", () => {
-        msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
-    });
+  document.addEventListener("DOMContentLoaded", () => {
+    msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
+  });
 } else {
-    if (window.applicationCache.status == '0') {
-        if (fwNum == 5.05 || fwNum == 5.07) {
-            window.location.replace("cache505.html");
-        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
-            window.location.replace("cache700.html");
-        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
-            window.location.replace("cachewobkot.html");
-        } else {
-            document.addEventListener("DOMContentLoaded", () => {
-                msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
-            });
-        }
+  if (window.applicationCache.status == '0') {
+    if (fwNum == 5.05 || fwNum == 5.07) {
+      window.location.replace("cache505.html");
+    } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+      window.location.replace("cache700.html");
+    } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+      window.location.replace("cachewobkot.html");
     } else {
-        if (fwNum == 5.05 || fwNum == 5.07) {
-            var script = document.createElement('script');
-            script.src = "505/exploit.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 7.00 && fwNum <= 8.52) {
-            var script = document.createElement('script');
-            script.type = 'module';
-            script.src = "700/alert.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 9.00 && fwNum <= 14.02) {
-            var script = document.createElement('script');
-            script.src = "wobkot/main.js";
-            script.onerror = onScriptError;
-            script.onload = function () {
-                setTimeout(function () {
-                    main();
-                }, 100);
-            };
-            document.head.appendChild(script);
-        }
+      document.addEventListener("DOMContentLoaded", () => {
+        msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
+      });
     }
+  } else {
+    if (fwNum == 5.05 || fwNum == 5.07) {
+      var script = document.createElement('script');
+      script.src = "505/exploit.js";
+      script.onerror = onScriptError;
+      document.head.appendChild(script);
+    }
+    else if (fwNum >= 7.00 && fwNum <= 8.52) {
+      var script = document.createElement('script');
+      script.type = 'module';
+      script.src = "700/alert.js";
+      script.onerror = onScriptError;
+      document.head.appendChild(script);
+    }
+    else if (fwNum >= 9.00 && fwNum <= 14.02) {
+      var script = document.createElement('script');
+      script.src = "wobkot/main.js";
+      script.onerror = onScriptError;
+      script.onload = function () {
+        setTimeout(function () {
+          main();
+        }, 100);
+      };
+      document.head.appendChild(script);
+    }
+  }
 }
 </script>
-<h1>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by GamerHack</h1>
-<hr>
-<br>
-<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Loading GoldHEN v2.4b19.3... Please Wait</h1>
-<h1 style="margin-top: 43px;">Special Thanks to:<a href="https://twitter.com/_AlAzif" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_AlAzif</a>ChendoChap<a href="https://x.com/Kameleonre_" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Kameleonre_</a>SiSTR0 Abc ...</h1>
-<script>
-</script>
+
 </body>
 </html>

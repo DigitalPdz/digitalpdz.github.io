@@ -13,7 +13,7 @@ html, body {
 body {
     min-height: 100vh;
     min-height: 100svh;
-    background: #03060b url("dp.png") center center / cover no-repeat fixed;
+    background: #03060b url("dp.jpg") center center / cover no-repeat fixed;
     font-family: Arial, sans-serif;
     color: white;
     overflow: hidden;

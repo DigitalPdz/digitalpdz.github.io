@@ -3,8 +3,7 @@
     box-sizing: border-box;
 }
 
-html,
-body {
+html, body {
     margin: 0;
     padding: 0;
     width: 100%;
@@ -14,58 +13,50 @@ body {
 body {
     min-height: 100vh;
     min-height: 100svh;
-
-    background-color: #03060b;
-    background-image: url("dp.png");
-    background-position: center center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-attachment: fixed;
-
+    background: #03060b url("dp.png") center center / cover no-repeat fixed;
     font-family: Arial, sans-serif;
     color: white;
-    overflow-x: hidden;
+    overflow: hidden;
 }
 
 #status-box {
     position: fixed;
     left: 50%;
-    bottom: 7%;
-    transform: translateX(-50%);
+    top: 79%;
+    transform: translate(-50%, -50%);
 
-    width: calc(100% - 30px);
-    max-width: 650px;
+    width: min(46%, 650px);
+    min-width: 280px;
 
-    padding: 15px 20px;
+    padding: 12px 15px;
+    background: rgba(3, 8, 30, 0.96);
+    border: 2px solid #16aaff;
+    border-radius: 12px;
 
-    background: rgba(0, 0, 0, 0.78);
-    border: 1px solid rgba(40, 150, 255, 0.8);
-    border-radius: 14px;
-
-    box-shadow: 0 0 25px rgba(0, 115, 255, 0.3);
+    box-shadow: 0 0 18px #087dff;
     text-align: center;
     z-index: 10;
 }
 
 #msgs {
     margin: 0;
-    padding: 5px;
-
+    padding: 4px;
     color: white;
-    font-size: 21px;
+    font-size: 20px;
     font-weight: bold;
-    line-height: 1.5;
-
+    line-height: 1.4;
     text-shadow: 0 0 10px #087dff;
 }
 
 @media (max-width: 600px) {
     #status-box {
-        bottom: 4%;
-        padding: 12px;
+        width: 82%;
+        min-width: 0;
+        top: 79%;
+        padding: 8px;
     }
 
     #msgs {
-        font-size: 16px;
+        font-size: 14px;
     }
 }
